@@ -1,10 +1,11 @@
 # pipecat-meshlite
 
-Give your [Pipecat](https://github.com/pipecat-ai/pipecat) bot a lip-synced
-[MeshLite](https://meshlite.io) face. The face is drawn in the visitor's browser by the
-MeshLite web SDK, from the audio track your page already receives from the bot. Your bot
-keeps its own speech-to-text, LLM, voice and transport: no video server, no GPU, no
-avatar participant, and no MeshLite voice minutes.
+Add a talking avatar to your voice AI agent built with
+[Pipecat](https://github.com/pipecat-ai/pipecat). This package gives the bot a real-time
+AI avatar from [MeshLite](https://meshlite.io). The face is drawn in the visitor's browser
+by the MeshLite web SDK, from the audio track your page already receives from the bot.
+Your bot keeps its own speech-to-text, LLM, voice and transport, and it uses no MeshLite
+voice minutes.
 
 ```
 your Pipecat bot --audio track + RTVI events--> visitor page --> MeshLite face (lips in the browser)
