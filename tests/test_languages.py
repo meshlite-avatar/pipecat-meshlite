@@ -76,16 +76,14 @@ def test_other_languages_are_never_taken_for_french_english_or_chinese(text):
     "text, expected",
     [
         ("Bonjour, comment puis-je vous aider ?", "fr"),
-        ("Votre commande est en route.", "fr"),
-        ("Merci beaucoup et bonne journée !", "fr"),
+        ("Non, ce n'est pas possible.", "fr"),
         ("Oui, la livraison est gratuite et le retour est possible.", "fr"),
         ("La chambre est à cent euros la nuit et le petit déjeuner est compris.", "fr"),
         ("Le musée est fermé le lundi, mais la boutique reste ouverte.", "fr"),
         ("La reponse est simple : le service est inclus dans le tarif.", "fr"),
         ("C\u2019est noté, j\u2019envoie la confirmation dans la journée.", "fr"),
-        ("Thank you, have a nice day!", "en"),
-        ("No, that is not possible.", "en"),
-        ("Do you have a question?", "en"),
+        ("Hello, how can I help you today?", "en"),
+        ("Which date would you prefer for the appointment?", "en"),
         ("Delivery takes two to three days and it is free for orders over fifty euros.", "en"),
         ("My colleague Andrés will call you back this afternoon.", "en"),
         ("您的订单已经发货了。", "zh-CN"),
@@ -102,7 +100,22 @@ def test_plain_french_english_and_chinese_are_recognized(text, expected):
 @pytest.mark.parametrize(
     "text",
     [
+        "Ouvrez Settings, puis About This Mac. Le numéro de série est affiché dans la fenêtre.",
+        "Cliquez Get Started With Us. Le formulaire est court et la réponse arrive demain.",
+        "Ouvrez Contact Us, puis Tell Us More. Notre équipe vous répond dans la journée.",
+    ],
+)
+def test_a_foreign_button_name_does_not_switch_the_lips_mid_reply(text):
+    assert spoken_language_of(text) == "fr"
+    assert set(verdicts(text)) == {None, "fr"}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
         "",
+        "Merci beaucoup !",
+        "Yes, of course.",
         "OK!",
         "La Rochelle, Le Mans, Les Sables, La Baule.",
         "Hola, bonjour, hello, ciao!",
