@@ -272,6 +272,22 @@ async def test_lips_follow_the_language_the_bot_speaks_behind_a_real_tts(meshlit
     assert processor.language == "en"
 
 
+@pytest.mark.parametrize("language", [Language.EN, Language.ES])
+async def test_spanish_portuguese_and_italian_replies_keep_the_lips(meshlite, language):
+    processor = make_processor(meshlite, language=language)
+    start = processor.language
+    down, _ = await run_test(
+        Pipeline([_SilentTTS(), processor]),
+        frames_to_send=[
+            *reply("De acuerdo, tu cita es el martes que viene. ", "Se puede cambiar la fecha."),
+            *reply("É possível que o técnico só chegue depois do almoço. "),
+            *reply("La camera che le consiglio è al secondo piano. ", "Non è rumorosa."),
+        ],
+    )
+    assert languages_sent(down) == []
+    assert processor.language == start
+
+
 async def test_short_or_mixed_replies_keep_the_lips(meshlite):
     processor = make_processor(meshlite, language=Language.FR)
     down, _ = await run_test(
