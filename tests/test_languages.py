@@ -91,6 +91,7 @@ def test_other_languages_are_never_taken_for_french_english_or_chinese(text):
         ("您的订单已经发货了。", "zh-CN"),
         ("好的，没问题。", "zh-CN"),
         ("请打开 MeshLite 控制台，然后点击 Settings。", "zh-CN"),
+        ("这首歌的作者是约翰・庞德・奥德威。", "zh-CN"),
     ],
 )
 def test_plain_french_english_and_chinese_are_recognized(text, expected):

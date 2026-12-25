@@ -110,7 +110,8 @@ _OTHER_WORDS = frozenset(
     """.split()
 )
 _HAN = re.compile("[㐀-鿿]")
-_KANA = re.compile("[\u3040-\u30ff]")
+# Not the middle dot "・" (U+30FB): Chinese also writes it in foreign names.
+_KANA = re.compile("[\u3040-\u30fa\u30fd-\u30ff]")
 _ACCENTS = re.compile("[éèêàâùûçôîïë]", re.IGNORECASE)
 # Letters and marks that neither French nor English uses ("ñ", "ß", "ã", "¿").
 _OTHER_LETTERS = re.compile(r"[^\W\d_a-zàâæçéèêëîïôœùûüÿ]|[¿¡]", re.IGNORECASE)
