@@ -4,6 +4,22 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- `spoken_language_of()` no longer takes Spanish, Portuguese or Italian for French: words
+  these languages share with French ("la", "que", "un") and accents are not enough on
+  their own, and common words or letters of other languages count against French and
+  English. When it is not sure it answers `None` and the lips keep their model. Japanese
+  is no longer taken for Chinese.
+
+### Changed
+
+- `spoken_language_of()` knows more French and English words, and three telling words are
+  enough when two of them exist in one language only: short replies are recognized more
+  often.
+
 ## [0.1.1] - 2026-11-25
 
 ### Changed

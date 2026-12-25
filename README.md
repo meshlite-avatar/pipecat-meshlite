@@ -78,7 +78,8 @@ the processor only uses RTVI messages, so other browser transports should work t
 
 **Lip language.** The processor reads the words the bot speaks (`TTSTextFrame`). As soon
 as a reply is clearly in English, French or Mandarin and differs from the current lip
-model, it sends `meshlite-language` to the page. A bot that switches language on purpose
+model, it sends `meshlite-language` to the page. A reply in another language, such as
+Spanish, or one that is not clear changes nothing. A bot that switches language on purpose
 can call `await avatar.set_language("fr")`. The lips follow the bot's voice, not the
 visitor's speech-to-text.
 
