@@ -66,26 +66,28 @@ def to_meshlite_language(language: Language | str | None) -> str | None:
 _FRENCH_WORDS = frozenset(
     """
     ai alors apres au aujourd'hui aussi aux avait avant avec avez avoir avons beaucoup
-    besoin bien bienvenue bonjour bonsoir c'est c'etait ce cela ces cet cette chez combien
-    comme comment crois d'accord d'un d'une dans de demain depuis des deux donc du elle
-    elles en encore est et etait ete etes etre faire fait faut fois heures ici il ils j'ai
-    jamais je jour jours l'a l'ai l'on la le les leur leurs lui m'a ma mais maison meme
-    merci mes moi moins mon n'a n'ai n'est n'y ne non nos notre nous ont ou oui par parler
-    parlez pas personne peu peut peux plait plus pour pourquoi pouvez puis qu'elle qu'est
-    qu'il quand que quel quelle quelles quelque quelques quels qui quoi rien s'est s'il sa
-    sais salut sans se sera ses si soit sommes son sont souhaite sous souvent suis sur ta
-    tes toi ton toujours tous tout toute toutes tres trois trop tu un une vais veut veux
-    viens vient voici voila vos votre voudrais voulez vous y
+    besoin bien bienvenu bienvenue bienvenues bienvenus bonjour bonsoir c'est c'etait ce
+    cela ces cet cette chez combien comme commencer commencons comment crois d'accord d'un
+    d'une dans de demain demandez depuis des deux donc du elle elles en enchante enchantee
+    enchantees enchantes encore est et etait ete etes etre faire fait faut fois heures ici
+    il ils j'ai jamais je jour jours l'a l'ai l'appareil l'on la le les leur leurs lui m'a
+    m'appelle ma mais maison meme merci mes moi moins mon n'a n'ai n'est n'y ne non nos
+    notre nous ont ou oui par parler parlez pas personne peu peut peux plait plus pour
+    pourquoi pouvez puis qu'elle qu'est qu'il quand que quel quelle quelles quelque
+    quelques quels qui quoi rien s'est s'il sa sais salut sans se sera ses si soit sommes
+    son sont souhaite sous souvent suis sur t'ecoute ta tes toi ton toujours tous tout
+    toute toutes tres trois trop tu un une vais veut veux viens vient voici voila vos
+    votre voudrais voulez vous y
     """.split()
 )
 _ENGLISH_WORDS = frozenset(
     """
-    about an and are at be been but can could did do does don't for from get good great
-    had has have he hello help her here hi his how i i'm if in is it it's just know let
-    let's like more much my need not now of okay one or our out please she should so some
-    speak sure tell than thank thanks that the their them then there these they this those
-    to today up very want was we welcome well were what when where which who why will with
-    would yes you your
+    about an and are at be been but can could did do does don't for from get good got
+    great had has have he hello help her here hi his how i i'm if in is it it's just know
+    let let's like more much my need not now of okay one or our out please shall she
+    should so some speak sure take tell than thank thanks that the their them then there
+    these they this those to today up very want was we welcome well were what when where
+    which who why will with would yes you your
     """.split()
 )
 # French or English words that other languages also write ("la", "que", "in", "was"): on
@@ -93,8 +95,8 @@ _ENGLISH_WORDS = frozenset(
 _SHARED_WORDS = frozenset(
     """
     ai an are be bien ces d'un de des do du en et had has he i il in is je la le les lui
-    ma mais mes ne non nos of ou par que quel quelle qui sa salut se sera si so son sur
-    sure ta toute tres tu un vos was we will y
+    ma mais mes ne non nos of ou par que quel quelle qui sa se sera si so son sur sure ta
+    toute tres tu un vos was we will y
     """.split()
 )
 # Common words of languages without a lip model that could pass for French or English.
